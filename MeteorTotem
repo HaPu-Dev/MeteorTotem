@@ -1,0 +1,21 @@
+local player = game.Players.LocalPlayer
+
+while true do
+    local character = player.Character or player.CharacterAdded:Wait()
+    local backpack = player:WaitForChild("Backpack")
+
+    -- check character first
+    local totem = character:FindFirstChild("Meteor Totem") or backpack:FindFirstChild("Meteor Totem")
+
+    if totem and totem:IsA("Tool") then
+        -- equip it if in backpack
+        if totem.Parent == backpack then
+            totem.Parent = character
+        end
+        
+        -- activate the tool
+        totem:Activate()
+    end
+
+    task.wait(1) -- waits 1 second before trying again
+end
